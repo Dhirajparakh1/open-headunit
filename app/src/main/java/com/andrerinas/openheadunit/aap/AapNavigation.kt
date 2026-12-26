@@ -1,5 +1,6 @@
 package com.andrerinas.openheadunit.aap
 
+import com.andrerinas.openheadunit.bike.BikeRoute
 import android.content.Context
 import com.andrerinas.openheadunit.aap.protocol.Channel
 import com.andrerinas.openheadunit.aap.protocol.proto.NavigationStatus
@@ -126,6 +127,7 @@ internal class AapNavigation(
                 try {
                     val position = message.parse(NavigationStatus.NavigationCurrentPosition.newBuilder()).build()
                     snapshot.currentPosition = AapNavigationHelper.TimedMessage(position, helper.nowElapsedRealtimeMs())
+                    BikeRoute.update(position, snapshot.navigationState?.payload)
                     val stepDistance = position.takeIf { it.hasStepDistance() }?.stepDistance
                     val dest = position.destinationDistancesList.firstOrNull()
                     AppLog.d(
@@ -157,6 +159,7 @@ internal class AapNavigation(
     }
 
     private fun clearAccumulatedData() {
+        BikeRoute.clear()
         snapshot.clusterStatus = null
         snapshot.nextTurnDetail = null
         snapshot.nextTurnDistance = null
@@ -208,6 +211,7 @@ internal class AapNavigation(
 
     /** Called once on the serial presentation executor after pending updates are cancelled. */
     fun close() {
+        BikeRoute.clear()
         try {
             if (hasNavigationBroadcast) {
                 // A STOP inside the debounce window must survive disconnect. Use an empty owned

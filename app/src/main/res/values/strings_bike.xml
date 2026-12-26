@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_home" translatable="false">Home</string>
+    <string name="bike_map" translatable="false">Map</string>
+    <string name="bike_music" translatable="false">Music</string>
+    <string name="bike_calls" translatable="false">Calls</string>
+    <string name="bike_open_map" translatable="false">Open map</string>
+    <string name="bike_open_map_hint" translatable="false">Pick a place and the next turn shows here.</string>
+    <string name="bike_kmh" translatable="false">km/h</string>
+    <string name="bike_finding_gps" translatable="false">Finding GPS</string>
+    <string name="bike_allow_location" translatable="false">Tap to allow location</string>
+    <string name="bike_no_song" translatable="false">No song playing</string>
+    <string name="bike_not_connected" translatable="false">Phone not connected</string>
+    <string name="bike_previous" translatable="false">Previous</string>
+    <string name="bike_next" translatable="false">Next</string>
+    <string name="bike_play" translatable="false">Play</string>
+    <string name="bike_pause" translatable="false">Pause</string>
+    <string name="bike_back" translatable="false">Back</string>
+    <string name="bike_android_auto" translatable="false">Android Auto</string>
+    <string name="bike_day_look" translatable="false">Day look</string>
+    <string name="bike_night_look" translatable="false">Night look</string>
+    <string name="bike_lock" translatable="false">Lock</string>
+    <string name="bike_settings" translatable="false">Settings</string>
+    <string name="bike_reach" translatable="false">Reach %1$s</string>
+    <string name="bike_minutes_left" translatable="false">%1$d min left</string>
+    <string name="bike_hours_left" translatable="false">%1$d h %2$d min left</string>
+    <string name="bike_destination" translatable="false">Destination</string>
+</resources>

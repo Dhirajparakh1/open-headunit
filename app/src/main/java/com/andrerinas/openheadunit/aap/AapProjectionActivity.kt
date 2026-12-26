@@ -112,6 +112,7 @@ import com.andrerinas.openheadunit.main.RenameNotice
 import com.andrerinas.openheadunit.main.Aa174Notice
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.andrerinas.openheadunit.main.AutoStartOfferPolicy
+import com.andrerinas.openheadunit.bike.BikeShell
 import com.andrerinas.openheadunit.main.ExitActionPolicy
 import com.andrerinas.openheadunit.main.MainActivity
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.ExternalBtTransportPolicy
@@ -123,6 +124,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     private enum class OverlayState { STARTING, RECONNECTING, USB_IDLE, HIDDEN }
 
     private lateinit var projectionView: IProjectionView
+    private var bikeShell: BikeShell? = null
     private val videoDecoder: VideoDecoder by lazy { App.provide(this).videoDecoder }
     private val settings: Settings by lazy { Settings(this) }
     private val keyBindingSnapshot = KeyBindingSnapshot { settings.keyBindings }
@@ -1454,6 +1456,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         syncLockedView()
         overlayView.requestFocus()
         setFullscreen() // Call setFullscreen here as well
+        bikeShell = BikeShell(this, onPicture = true).also { it.attach() }
 
         val loadingOverlay = findViewById<View>(R.id.loading_overlay)
         if (settings.hudMirroring) {
@@ -2507,6 +2510,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: android.content.res.Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         App.isPiPActive = isInPictureInPictureMode
+        bikeShell?.setVisible(!isInPictureInPictureMode)
         if (isInPictureInPictureMode) {
             // Hide UI elements during PiP (like FPS counter, loading overlay)
             findViewById<View>(R.id.loading_overlay)?.visibility = View.GONE

@@ -366,29 +366,7 @@ class NightProjectionOverlay(context: Context) : FrameLayout(context) {
         return byTime || byDistance
     }
 
-    private fun iconFor(icon: NightOverlayState.NavigationIcon): Int {
-        return when (icon) {
-            NightOverlayState.NavigationIcon.DEPART -> R.drawable.ic_nav_depart
-            NightOverlayState.NavigationIcon.STRAIGHT -> R.drawable.ic_nav_straight
-            NightOverlayState.NavigationIcon.TURN_SLIGHT_LEFT -> R.drawable.ic_nav_turn_slight_left
-            NightOverlayState.NavigationIcon.TURN_LEFT -> R.drawable.ic_nav_turn_left
-            NightOverlayState.NavigationIcon.TURN_SHARP_LEFT -> R.drawable.ic_nav_turn_sharp_left
-            NightOverlayState.NavigationIcon.U_TURN_LEFT -> R.drawable.ic_nav_u_turn_left
-            NightOverlayState.NavigationIcon.RAMP_LEFT -> R.drawable.ic_nav_ramp_left
-            NightOverlayState.NavigationIcon.FORK_LEFT -> R.drawable.ic_nav_fork_left
-            NightOverlayState.NavigationIcon.MERGE -> R.drawable.ic_nav_merge
-            NightOverlayState.NavigationIcon.ROUNDABOUT -> R.drawable.ic_nav_roundabout
-            NightOverlayState.NavigationIcon.TURN_SLIGHT_RIGHT -> R.drawable.ic_nav_turn_slight_right
-            NightOverlayState.NavigationIcon.TURN_RIGHT -> R.drawable.ic_nav_turn_right
-            NightOverlayState.NavigationIcon.TURN_SHARP_RIGHT -> R.drawable.ic_nav_turn_sharp_right
-            NightOverlayState.NavigationIcon.U_TURN_RIGHT -> R.drawable.ic_nav_u_turn_right
-            NightOverlayState.NavigationIcon.RAMP_RIGHT -> R.drawable.ic_nav_ramp_right
-            NightOverlayState.NavigationIcon.FORK_RIGHT -> R.drawable.ic_nav_fork_right
-            NightOverlayState.NavigationIcon.FERRY_BOAT -> R.drawable.ic_nav_ferry_boat
-            NightOverlayState.NavigationIcon.FERRY_TRAIN -> R.drawable.ic_nav_ferry_train
-            NightOverlayState.NavigationIcon.DESTINATION -> R.drawable.ic_nav_destination
-        }
-    }
+    private fun iconFor(icon: NightOverlayState.NavigationIcon): Int = navigationIconRes(icon)
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val availableWidth = MeasureSpec.getSize(widthMeasureSpec)
@@ -426,5 +404,30 @@ class NightProjectionOverlay(context: Context) : FrameLayout(context) {
     override fun onDetachedFromWindow() {
         handler.removeCallbacks(clockTick)
         super.onDetachedFromWindow()
+    }
+}
+
+/** The drawable of a turn, shared with the bike dashboard. */
+internal fun navigationIconRes(icon: NightOverlayState.NavigationIcon): Int {
+    return when (icon) {
+        NightOverlayState.NavigationIcon.DEPART -> R.drawable.ic_nav_depart
+        NightOverlayState.NavigationIcon.STRAIGHT -> R.drawable.ic_nav_straight
+        NightOverlayState.NavigationIcon.TURN_SLIGHT_LEFT -> R.drawable.ic_nav_turn_slight_left
+        NightOverlayState.NavigationIcon.TURN_LEFT -> R.drawable.ic_nav_turn_left
+        NightOverlayState.NavigationIcon.TURN_SHARP_LEFT -> R.drawable.ic_nav_turn_sharp_left
+        NightOverlayState.NavigationIcon.U_TURN_LEFT -> R.drawable.ic_nav_u_turn_left
+        NightOverlayState.NavigationIcon.RAMP_LEFT -> R.drawable.ic_nav_ramp_left
+        NightOverlayState.NavigationIcon.FORK_LEFT -> R.drawable.ic_nav_fork_left
+        NightOverlayState.NavigationIcon.MERGE -> R.drawable.ic_nav_merge
+        NightOverlayState.NavigationIcon.ROUNDABOUT -> R.drawable.ic_nav_roundabout
+        NightOverlayState.NavigationIcon.TURN_SLIGHT_RIGHT -> R.drawable.ic_nav_turn_slight_right
+        NightOverlayState.NavigationIcon.TURN_RIGHT -> R.drawable.ic_nav_turn_right
+        NightOverlayState.NavigationIcon.TURN_SHARP_RIGHT -> R.drawable.ic_nav_turn_sharp_right
+        NightOverlayState.NavigationIcon.U_TURN_RIGHT -> R.drawable.ic_nav_u_turn_right
+        NightOverlayState.NavigationIcon.RAMP_RIGHT -> R.drawable.ic_nav_ramp_right
+        NightOverlayState.NavigationIcon.FORK_RIGHT -> R.drawable.ic_nav_fork_right
+        NightOverlayState.NavigationIcon.FERRY_BOAT -> R.drawable.ic_nav_ferry_boat
+        NightOverlayState.NavigationIcon.FERRY_TRAIN -> R.drawable.ic_nav_ferry_train
+        NightOverlayState.NavigationIcon.DESTINATION -> R.drawable.ic_nav_destination
     }
 }

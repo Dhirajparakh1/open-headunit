@@ -14,6 +14,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.andrerinas.openheadunit.bike.BikeBar
 import java.lang.ref.WeakReference
 
 object SystemUI {
@@ -320,7 +321,10 @@ object SystemUI {
 
         private fun policy(): FitPolicy = FitPolicy(
             mode, mode == Settings.FullscreenMode.NONE && !enforcesEdgeToEdge(window),
-            Insets.of(settings.insetLeft, settings.insetTop, settings.insetRight, settings.insetBottom),
+            Insets.of(
+                settings.insetLeft, settings.insetTop, settings.insetRight,
+                settings.insetBottom + if (notesCanvas) BikeBar.heightPx() else 0,
+            ),
             root.resources.configuration.orientation,
             HeadUnitScreenConfig.computeSettingsHash(settings, root.resources.configuration.orientation),
         )

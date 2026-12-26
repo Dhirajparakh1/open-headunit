@@ -93,11 +93,11 @@ android {
         // installs, testers) and existing users just get a normal update. Only the display name
         // changed to Open Headunit. The code package and namespace stay openheadunit, so the
         // applicationId deliberately differs from the namespace, like com.google.talk for Hangouts.
-        applicationId = "com.andrerinas.headunitrevived"
+        applicationId = "com.dhirajparakh.bikelauncher"
         minSdk = 16
         targetSdk = 36
         versionCode = 133
-        versionName = "4.2.2"
+        versionName = "4.2.2-bike1"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
@@ -136,6 +136,11 @@ android {
 
     signingConfigs {
         getByName("debug") {
+            // One fixed debug key, so each new build installs over the last one. It is not a secret.
+            storeFile = rootProject.file("bike-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
             // storeFile = file("../keystore.jkc")
             // storePassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
             // keyAlias = property("HEADUNIT_KEYSTORE_ALIAS") as String
