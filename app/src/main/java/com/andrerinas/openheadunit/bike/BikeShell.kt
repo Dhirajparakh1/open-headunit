@@ -171,7 +171,7 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         val cell = column(Gravity.CENTER)
         cell.setBackgroundColor(if (on) c.cap else c.rail)
         cell.addView(icon(icon, ink), LinearLayout.LayoutParams(dp(34), dp(34)))
-        cell.addView(text(activity.getString(label), 17f, ink, body))
+        cell.addView(text(activity.getString(label), 17f, ink, body), wrapped())
         cell.contentDescription = activity.getString(label)
         cell.isSelected = on
         cell.setOnClickListener { onTap() }
@@ -325,8 +325,8 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         val right = column(Gravity.RIGHT)
         clockText = text("", 38f, c.ink, semi)
         batteryText = text("", 26f, c.muted, semi)
-        right.addView(clockText)
-        right.addView(batteryText)
+        right.addView(clockText, wrapped())
+        right.addView(batteryText, wrapped())
         row.addView(right, LinearLayout.LayoutParams(WRAP, WRAP))
         return row
     }
@@ -568,6 +568,9 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         scaleType = ImageView.ScaleType.FIT_CENTER
     }
 
+    /** Without this a vertical row stretches its words, which puts them at the left edge. */
+    private fun wrapped() = LinearLayout.LayoutParams(WRAP, WRAP)
+
     private fun column(gravity: Int) = LinearLayout(activity).apply {
         orientation = LinearLayout.VERTICAL
         this.gravity = gravity
@@ -599,7 +602,7 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         val button = column(Gravity.CENTER)
         button.background = shape(fill, all = 16f)
         button.addView(icon(icon, ink), LinearLayout.LayoutParams(dp(36), dp(36)))
-        button.addView(text(activity.getString(label), 15f, ink, body))
+        button.addView(text(activity.getString(label), 15f, ink, body), wrapped())
         button.setOnClickListener { onTap() }
         return button
     }
