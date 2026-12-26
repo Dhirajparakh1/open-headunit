@@ -95,9 +95,12 @@ android {
         // applicationId deliberately differs from the namespace, like com.google.talk for Hangouts.
         applicationId = "com.dhirajparakh.bikelauncher"
         minSdk = 16
-        targetSdk = 36
+        // 29, not the latest: from 30 Android 11 returns no hardware address for any interface, so
+        // WiFi Direct has no BSSID to hand the phone and the wireless connection stops there. This
+        // build is installed by hand, so the Play Store's minimum does not apply.
+        targetSdk = 29
         versionCode = 133
-        versionName = "4.2.2-bike2"
+        versionName = "4.2.2-bike3"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
