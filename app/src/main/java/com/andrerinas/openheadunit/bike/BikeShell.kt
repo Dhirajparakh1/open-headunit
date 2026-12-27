@@ -95,6 +95,9 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
     private var speedKmh: Int? = null
     private var speedAtMs = 0L
 
+    /** Seconds this session has been showing a picture, up to the moment the full map was asked for. */
+    private var pictureSeconds = 0
+
     fun attach() {
         root = activity.findViewById(android.R.id.content)
         bar = LinearLayout(activity)
@@ -124,6 +127,7 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
                 try {
                     while (true) {
                         tick()
+                        openFullMapOnce()
                         delay(1000)
                     }
                 } finally {
@@ -206,6 +210,35 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         activity.startActivity(
             Intent(activity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         )
+    }
+
+    /**
+     * Android Auto starts on its split screen, where weather and music cards take room from the map.
+     * Its map key opens the map over the whole picture, so it is pressed once for each session.
+     */
+    private fun openFullMapOnce() {
+        if (!onPicture) return
+        if (!comm.isConnected || component.videoDecoder.lastFrameRenderedMs == 0L) {
+            pictureSeconds = 0
+            return
+        }
+        if (pictureSeconds > MAP_AFTER_SECONDS) return
+        pictureSeconds++
+        if (pictureSeconds > MAP_AFTER_SECONDS && tab == Tab.MAP && !homeOpen) {
+            press(LockedInputPolicy.KEYCODE_AA_NAVIGATION, asIs = true)
+        }
+    }
+
+    /** Android Auto's own app list, which its covered icon strip would otherwise lead to. */
+    private fun openAutoApps() {
+        closeHome()
+        if (!onPicture || !comm.isConnected) {
+            openConnectScreen()
+            return
+        }
+        tab = null
+        press(KeyEvent.KEYCODE_HOME, asIs = true)
+        drawBar()
     }
 
     // ---- home
@@ -351,8 +384,7 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         val grid = column(Gravity.NO_GRAVITY)
         val first = row(Gravity.NO_GRAVITY)
         first.addView(tile(R.drawable.bike_link, R.string.bike_android_auto, c.sign, c.signInk) {
-            closeHome()
-            openConnectScreen()
+            openAutoApps()
         }, half(left = true))
         first.addView(tile(
             if (night) R.drawable.bike_sun else R.drawable.bike_moon,
@@ -628,6 +660,7 @@ class BikeShell(private val activity: AppCompatActivity, private val onPicture: 
         const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
         const val KEY_SOURCE = "remote-command"
         const val SPEED_STALE_MS = 5000L
+        const val MAP_AFTER_SECONDS = 3
 
         val DARK = Color.parseColor("#12191B")
         val PANEL_KEY = Color.parseColor("#334144")

@@ -100,7 +100,7 @@ android {
         // build is installed by hand, so the Play Store's minimum does not apply.
         targetSdk = 29
         versionCode = 133
-        versionName = "4.2.2-bike3"
+        versionName = "4.2.2-bike4"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true

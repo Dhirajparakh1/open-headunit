@@ -323,7 +323,7 @@ object SystemUI {
             mode, mode == Settings.FullscreenMode.NONE && !enforcesEdgeToEdge(window),
             Insets.of(
                 settings.insetLeft, settings.insetTop, settings.insetRight,
-                settings.insetBottom + if (notesCanvas) BikeBar.heightPx() else 0,
+                settings.insetBottom + if (notesCanvas) BikeBar.reservedPx() else 0,
             ),
             root.resources.configuration.orientation,
             HeadUnitScreenConfig.computeSettingsHash(settings, root.resources.configuration.orientation),

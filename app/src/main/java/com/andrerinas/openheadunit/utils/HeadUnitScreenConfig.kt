@@ -265,7 +265,7 @@ object HeadUnitScreenConfig {
         var left = settings.insetLeft
         var top = settings.insetTop
         var right = settings.insetRight
-        var bottom = settings.insetBottom + com.andrerinas.openheadunit.bike.BikeBar.heightPx()
+        var bottom = settings.insetBottom + com.andrerinas.openheadunit.bike.BikeBar.reservedPx()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val metrics = context.getSystemService(android.view.WindowManager::class.java).currentWindowMetrics
